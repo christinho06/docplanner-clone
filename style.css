@@ -1,0 +1,272 @@
+/* 1. RÉINITIALISATION & VARIABLES      */
+
+/* Couleurs principales du site Docplanner */
+:root {
+    --primary-green: #00ccb1; 
+    --primary-blue: #3d83df;  
+    --primary-dark: #1b2734;   /* Couleur de la carte Cliniques */
+    --text-color: #747474;
+    --heading-color: #333333;
+    --bg-light-blue: #e5faf8;  /* Le fond de la section stats */
+    --font-main: 'Work Sans', sans-serif;
+}
+
+/* RESET : Supprime les marges par défaut et active le Box Model moderne */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+}
+
+/* CLASSE UTILITAIRE : Centrer le contenu (utilisée partout) */
+.container {
+    max-width: 1010px; 
+    margin: 0 auto;    
+    padding: 0 20px;
+}
+
+/* 2. HEADER & NAVIGATION               */
+
+.main-header {
+    padding: 20px 0;
+    background: white;
+    /* FLEXBOX : Alignement du logo et du menu sur une ligne */
+    display: flex;
+    align-items: center; 
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between; /* Écarte le logo (gauche) du menu (droite) */
+    align-items: center;
+}
+
+.main-header ul {
+    list-style: none;
+    display: flex;
+    gap: 30px; /* Espace entre les liens du menu */
+}
+
+.main-header a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.main-header a.active, .main-header a:hover {
+    color: var(--primary-green);
+}
+
+
+/* 3. HERO & TEXTE EN COLONNES          */
+
+.hero-section {
+    text-align: center;
+    padding: 50px 0;
+}
+
+.hero-section h1 {
+    color: var(--primary-green);
+    font-size: 2.2rem;
+    font-weight: 300;
+    margin: 30px 0 50px;
+}
+
+/* Mise en page des deux colonnes de texte */
+.hero-text-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Utilisation de CSS GRID pour deux colonnes égales */
+    gap: 30px;
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+
+/* 4. LES TROIS CARTES (SERVICES)       */
+
+.services-section {
+    padding: 20px 0;
+}
+
+.cards-grid {
+    display: flex;
+    gap: 30px;
+}
+
+.card {
+    flex: 1; /* Chaque carte prend la même largeur (1/3) */
+    color: white;
+    padding: 40px;
+    border-radius: 10px;
+    min-height: 340px;
+    /* FLEXBOX : Pour organiser le contenu verticalement (titre en haut, select en bas) */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Couleurs spécifiques des cartes */
+.card-patient { background-color: var(--primary-green); }
+.card-doctor { background-color: var(--primary-blue); }
+.card-clinic { background-color: var(--primary-dark); }
+
+.card h2 {
+    font-weight: 300;
+    font-size: 1.6rem;
+    margin-top: 10px;
+}
+
+.select-link {
+    color: white;
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+
+/* 5. STATISTIQUES MONDIALES            */
+
+.stats-section {
+    background-color: var(--bg-light-blue);
+    padding: 80px 0;
+    margin-top: 50px;
+}
+
+/* Séparer la partie texte (gauche) et la grille (droite) */
+.stats-flex-wrapper {
+    display: flex;
+    align-items: center; 
+    gap: 50px;
+}
+
+.stats-text {
+    flex: 1; /* Prend la moitié de la largeur */
+    padding-right: 40px;
+}
+
+.stats-text h2 {
+    color: var(--primary-green);
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+/* La grille des 4 statistiques */
+.stats-grid-wrapper {
+    flex: 1; /* Prend l'autre moitié de la largeur */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colonnes égales */
+    gap: 20px;
+}
+
+.stat-box {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+
+.stat-box h3 {
+    color: var(--primary-green);
+    font-size: 1.4rem;
+    margin: 10px 0;
+}
+
+/* 6. VILLES ET GRILLE D'IMAGES         */
+
+.offices-section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.section-title {
+    color: var(--primary-green);
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    margin-bottom: 50px;
+}
+
+/* La Grille des villes (City Grid) */
+.city-grid {
+    display: grid;
+    /* 🔑 KEY CSS : Crée une grille de 3 colonnes égales */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; /* Espace entre les cartes */
+    margin-bottom: 50px;
+}
+
+.city-card {
+    border: 1px solid #f0f0f0; /* Bordure très légère */
+    background: white;
+    overflow: hidden; /* Important pour que l'image ne dépasse pas */
+    border-radius: 5px;
+}
+
+.city-card img {
+    width: 100%;
+    height: 300px; /* Hauteur fixe pour l'image (tu peux ajuster) */
+    object-fit: cover; /* Assure que l'image couvre bien la zone sans déformation */
+    display: block;
+    /* Effet de zoom au survol, comme sur le site original */
+    transition: transform 0.3s ease; 
+}
+
+.city-card img:hover {
+    transform: scale(1.05);
+}
+
+.city-info {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.city-info span {
+    color: var(--text-color);
+    font-size: 1.2rem;
+}
+
+.btn-job {
+    background-color: var(--primary-blue);
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 0.7rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.btn-job:hover {
+    background-color: #3075c7;
+}
+
+/* Style de la section "Join Us" (Capture 4) */
+.join-us {
+    padding: 50px 0;
+}
+
+.join-us h2 {
+    color: var(--text-color);
+    font-weight: 300;
+    margin-bottom: 25px;
+}
+
+.btn-join-us {
+    background-color: var(--primary-blue);
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    font-size: 1rem;
+    border-radius: 4px;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
